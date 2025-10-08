@@ -5,7 +5,8 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:Grocery.App.Views"
     Shell.FlyoutBehavior="Disabled"
-    Title="GroceryApp">
+    Title="GroceryApp"
+    xmlns:views="clr-namespace:Grocery.App.Views;assembly=Grocery.App">
 
     <TabBar>
         <Tab Title="Home" Icon="grocerylist.png">
@@ -16,6 +17,9 @@
         </Tab>
         <Tab Title="Meest verkocht" Icon="investment.png">
             <ShellContent Title="Meest verkochte producten" ContentTemplate="{DataTemplate local:BestSellingProductsView}" />
+        </Tab>
+        <Tab Title="Categorieën" Icon="category.png">
+            <ShellContent Title="Categorieën" ContentTemplate="{DataTemplate views:CategoriesView}" />
         </Tab>
     </TabBar>
 </Shell>
