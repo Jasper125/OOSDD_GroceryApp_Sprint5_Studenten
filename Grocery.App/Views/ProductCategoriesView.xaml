@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Grocery.App.ViewModels"
+             x:Class="Grocery.App.Views.ProductCategoriesView"
+             x:Name="RootPage"
+             Title="">
+
+    <Shell.TitleView>
+        <Grid>
+            <Label Text="ProductCategories" FontSize="Large" HorizontalOptions="Center" VerticalOptions="Center" />
+        </Grid>
+    </Shell.TitleView>
+
+    <VerticalStackLayout Padding="15" Spacing="10">
+        <Entry Placeholder="Zoek product..." Text="{Binding Filter}" />
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="20" RowSpacing="10">
+
+            <VerticalStackLayout Grid.Column="0">
+                <Label Text="In categorie"
+                       FontAttributes="Bold"
+                       FontSize="16"
+                       Margin="0,0,0,4" />
+
+                <CollectionView ItemsSource="{Binding InCategory}"
+                                SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="*,Auto"
+                                  Padding="6"
+                                  ColumnSpacing="10"
+                                  VerticalOptions="Center">
+                                <Label Grid.Column="0"
+                                       Text="{Binding Name}"
+                                       VerticalOptions="Center" />
+                                <Button Grid.Column="1"
+                                        Text="Verwijder"
+                                        FontSize="12"
+                                        Command="{Binding Source={x:Reference RootPage}, Path=BindingContext.RemoveCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="1">
+                <Label Text="Beschikbaar"
+                       FontAttributes="Bold"
+                       FontSize="16"
+                       Margin="0,0,0,4" />
+
+                <CollectionView ItemsSource="{Binding Available}"
+                                SelectionMode="None">
+                    <CollectionView.EmptyView>
+                        <Label Text="Geen producten meer om toe te voegen."
+                               FontSize="12"
+                               Opacity="0.8" />
+                    </CollectionView.EmptyView>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="*,Auto"
+                                  Padding="6"
+                                  ColumnSpacing="10"
+                                  VerticalOptions="Center">
+                                <Label Grid.Column="0"
+                                       Text="{Binding Name}"
+                                       VerticalOptions="Center" />
+                                <Button Grid.Column="1"
+                                        Text="Toevoegen"
+                                        FontSize="12"
+                                        Command="{Binding Source={x:Reference RootPage}, Path=BindingContext.AddCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+
+        </Grid>
+    </VerticalStackLayout>
+</ContentPage>
